@@ -10,7 +10,7 @@ const amounts = [101, 251, 501, 1100, 2100, 5100];
 // Soft light falling from above, the same slowly turning rays as the Mandir.
 const rays = {
   backgroundImage:
-    "repeating-conic-gradient(from var(--ray-angle) at 50% 0%, rgba(255,255,255,0) 0deg, rgba(255,255,255,0.5) 2.5deg, rgba(255,255,255,0) 5deg, rgba(255,255,255,0) 14deg)",
+    "repeating-conic-gradient(at 50% 0%, rgba(255,255,255,0) 0deg, rgba(255,255,255,0.5) 2.5deg, rgba(255,255,255,0) 5deg, rgba(255,255,255,0) 14deg)",
   maskImage:
     "radial-gradient(ellipse 70% 80% at 50% 0%, #000 0%, rgba(0,0,0,0.45) 40%, transparent 80%)",
   WebkitMaskImage:

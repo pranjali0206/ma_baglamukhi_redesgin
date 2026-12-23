@@ -96,7 +96,7 @@ export function Navbar() {
 
         ${
           scrolled
-            ? "backdrop-blur-xl bg-[#7a090d]/90 border-b border-gold/25 shadow-[0_10px_30px_-18px_rgba(40,2,4,0.9)]"
+            ? "bg-[#7a090d]/95 lg:bg-[#7a090d]/90 lg:backdrop-blur-xl border-b border-gold/25 shadow-[0_10px_30px_-18px_rgba(40,2,4,0.9)]"
             : "bg-transparent"
         }
       `}
@@ -210,7 +210,7 @@ export function Navbar() {
 
       rounded-full
 
-      animate-glow-pulse
+      animate-glow-soft
 
       pointer-events-none
     "
@@ -443,7 +443,6 @@ export function Navbar() {
 
               bg-[#6a070b]/[0.97]
 
-              backdrop-blur-xl
             "
           >
             <div

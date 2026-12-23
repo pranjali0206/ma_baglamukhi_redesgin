@@ -221,23 +221,28 @@
   }
 
 
-  /* Temple light rays: the conic angle itself turns, so the rays rotate
-     around their source point without moving it. */
-  @property --ray-angle {
-    syntax: "<angle>";
-    inherits: false;
-    initial-value: 0deg;
-  }
-  @keyframes rays-turn { to { --ray-angle: 360deg; } }
+  /* Temple light rays. Only opacity and rotate are animated: both run on the
+     compositor, so the gradient is painted once and never again. (Animating
+     the gradient's own angle repainted it every frame and made scrolling
+     stutter on phones.) Turning rays need a layer that is square and centred
+     on the light's source; they turn on large screens only. */
+  @keyframes rays-spin { to { rotate: 360deg; } }
   @keyframes rays-breathe {
     0%, 100% { opacity: 0.6; }
     50% { opacity: 1; }
   }
-  .animate-temple-rays {
-    animation: rays-turn 120s linear infinite, rays-breathe 7s ease-in-out infinite;
+  .animate-temple-rays,
+  .animate-temple-rays-spin {
+    animation: rays-breathe 7s ease-in-out infinite;
+  }
+  @media (min-width: 1024px) {
+    .animate-temple-rays-spin {
+      animation: rays-spin 120s linear infinite, rays-breathe 7s ease-in-out infinite;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .animate-temple-rays { animation: none; }
+    .animate-temple-rays,
+    .animate-temple-rays-spin { animation: none; }
   }
 
   @keyframes breathe {
@@ -268,6 +273,16 @@
     50% { box-shadow: 0 0 70px oklch(0.85 0.16 80 / 0.65); }
   }
   .animate-glow-pulse { animation: glow-pulse 5s ease-in-out infinite; }
+  /* The same glow for a fixed element (the navbar logo): the shadow stays put
+     and only its opacity breathes, so the navbar is not repainted each frame. */
+  @keyframes glow-soft {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  .animate-glow-soft {
+    box-shadow: 0 0 70px oklch(0.85 0.16 80 / 0.65);
+    animation: glow-soft 5s ease-in-out infinite;
+  }
 
   @keyframes flicker {
     0%, 100% { opacity: 0.95; }

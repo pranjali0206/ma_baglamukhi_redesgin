@@ -12,7 +12,7 @@ const at = "var(--sx) var(--sy)";
 
 // Faint golden rays on the bright page, around the temple.
 const outerRays = {
-  backgroundImage: `repeating-conic-gradient(from var(--ray-angle) at 50% 50%, rgba(214,160,60,0) 0deg, rgba(214,160,60,0.32) 2.5deg, rgba(214,160,60,0) 5deg, rgba(214,160,60,0) 15deg)`,
+  backgroundImage: `repeating-conic-gradient(at 50% 50%, rgba(214,160,60,0) 0deg, rgba(214,160,60,0.32) 2.5deg, rgba(214,160,60,0) 5deg, rgba(214,160,60,0) 15deg)`,
   maskImage: "radial-gradient(circle at 50% 50%, #000 8%, rgba(0,0,0,0.55) 28%, transparent 62%)",
   WebkitMaskImage:
     "radial-gradient(circle at 50% 50%, #000 8%, rgba(0,0,0,0.55) 28%, transparent 62%)",
@@ -22,7 +22,7 @@ const outerRays = {
 // second mask layer keeps the rays above the kalash, off the temple itself.
 const innerMask = `radial-gradient(circle at ${at}, #000 0%, rgba(0,0,0,0.6) 30%, transparent 75%), linear-gradient(to bottom, #000 0%, #000 var(--sy), transparent calc(var(--sy) + 10%))`;
 const innerRays = {
-  backgroundImage: `repeating-conic-gradient(from var(--ray-angle) at ${at}, rgba(255,222,140,0) 0deg, rgba(255,222,140,0.45) 2deg, rgba(255,222,140,0) 4.5deg, rgba(255,222,140,0) 13deg)`,
+  backgroundImage: `repeating-conic-gradient(at ${at}, rgba(255,222,140,0) 0deg, rgba(255,222,140,0.45) 2deg, rgba(255,222,140,0) 4.5deg, rgba(255,222,140,0) 13deg)`,
   maskImage: innerMask,
   WebkitMaskImage: innerMask,
   maskComposite: "intersect",
@@ -85,7 +85,7 @@ export function Mandir() {
               bigger photo does not make them bigger and bolder */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute left-[var(--sx)] top-[var(--sy)] -z-10 aspect-square w-[1220px] -translate-x-1/2 -translate-y-1/2 animate-temple-rays"
+            className="pointer-events-none absolute left-[var(--sx)] top-[var(--sy)] -z-10 aspect-square w-[1220px] -translate-x-1/2 -translate-y-1/2 animate-temple-rays-spin"
             style={outerRays}
           />
           <div

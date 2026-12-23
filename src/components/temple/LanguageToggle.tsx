@@ -14,7 +14,7 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label={t("भाषा चुनें", "Choose language")}
-      className={`relative grid shrink-0 grid-cols-2 rounded-full border border-gold/40 bg-night/30 p-0.5 backdrop-blur-md ${className}`}
+      className={`relative grid shrink-0 grid-cols-2 rounded-full border border-gold/40 bg-night/30 p-0.5 lg:backdrop-blur-md ${className}`}
     >
       <span
         aria-hidden="true"
