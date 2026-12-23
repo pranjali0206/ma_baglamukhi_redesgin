@@ -12,7 +12,9 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as Vishkanya_pujaRouteImport } from './routes/vishkanya_puja'
 import { Route as PujaRouteImport } from './routes/puja'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as ChitraSangrahRouteImport } from './routes/chitra-sangrah'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PujaSlugRouteImport } from './routes/puja_.$slug'
 
 const Vishkanya_pujaRoute = Vishkanya_pujaRouteImport.update({
   id: '/vishkanya_puja',
@@ -29,44 +31,81 @@ const DonateRoute = DonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChitraSangrahRoute = ChitraSangrahRouteImport.update({
+  id: '/chitra-sangrah',
+  path: '/chitra-sangrah',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PujaSlugRoute = PujaSlugRouteImport.update({
+  id: '/puja_/$slug',
+  path: '/puja/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/chitra-sangrah': typeof ChitraSangrahRoute
   '/donate': typeof DonateRoute
   '/puja': typeof PujaRoute
   '/vishkanya_puja': typeof Vishkanya_pujaRoute
+  '/puja/$slug': typeof PujaSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/chitra-sangrah': typeof ChitraSangrahRoute
   '/donate': typeof DonateRoute
   '/puja': typeof PujaRoute
   '/vishkanya_puja': typeof Vishkanya_pujaRoute
+  '/puja/$slug': typeof PujaSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/chitra-sangrah': typeof ChitraSangrahRoute
   '/donate': typeof DonateRoute
   '/puja': typeof PujaRoute
   '/vishkanya_puja': typeof Vishkanya_pujaRoute
+  '/puja_/$slug': typeof PujaSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/donate' | '/puja' | '/vishkanya_puja'
+  fullPaths:
+    | '/'
+    | '/chitra-sangrah'
+    | '/donate'
+    | '/puja'
+    | '/vishkanya_puja'
+    | '/puja/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/donate' | '/puja' | '/vishkanya_puja'
-  id: '__root__' | '/' | '/donate' | '/puja' | '/vishkanya_puja'
+  to:
+    | '/'
+    | '/chitra-sangrah'
+    | '/donate'
+    | '/puja'
+    | '/vishkanya_puja'
+    | '/puja/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/chitra-sangrah'
+    | '/donate'
+    | '/puja'
+    | '/vishkanya_puja'
+    | '/puja_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ChitraSangrahRoute: typeof ChitraSangrahRoute
   DonateRoute: typeof DonateRoute
   PujaRoute: typeof PujaRoute
   Vishkanya_pujaRoute: typeof Vishkanya_pujaRoute
+  PujaSlugRoute: typeof PujaSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -92,6 +131,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chitra-sangrah': {
+      id: '/chitra-sangrah'
+      path: '/chitra-sangrah'
+      fullPath: '/chitra-sangrah'
+      preLoaderRoute: typeof ChitraSangrahRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -99,14 +145,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/puja_/$slug': {
+      id: '/puja_/$slug'
+      path: '/puja/$slug'
+      fullPath: '/puja/$slug'
+      preLoaderRoute: typeof PujaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ChitraSangrahRoute: ChitraSangrahRoute,
   DonateRoute: DonateRoute,
   PujaRoute: PujaRoute,
   Vishkanya_pujaRoute: Vishkanya_pujaRoute,
+  PujaSlugRoute: PujaSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

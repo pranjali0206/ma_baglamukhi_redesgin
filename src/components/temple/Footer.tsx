@@ -6,8 +6,11 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
+import { useLang } from "@/lib/i18n";
 
 export function Footer() {
+  const { t } = useLang();
+
   return (
     <footer className="relative overflow-hidden border-t border-gold/30 bg-gradient-to-b from-transparent to-gold/15 pt-20 pb-10 px-6 lg:px-10">
       {/* ambient glow */}
@@ -30,14 +33,16 @@ export function Footer() {
                 </div>
 
                 <div className="font-hindi text-sm text-vermillion">
-                  श्री बगलामुखी मंदिर
+                  {t("श्री बगलामुखी मंदिर", "Shri Bagalamukhi Mandir")}
                 </div>
               </div>
             </div>
 
             <p className="max-w-md font-hindi leading-relaxed text-ivory/70">
-              पीताम्बरा माँ के चरणों में एक पवित्र स्थान। श्रद्धा, सेवा एवं
-              आध्यात्मिक साधना के लिए सभी भक्तों का हार्दिक स्वागत है।
+              {t(
+                "पीताम्बरा माँ के चरणों में एक पवित्र स्थान। श्रद्धा, सेवा एवं आध्यात्मिक साधना के लिए सभी भक्तों का हार्दिक स्वागत है।",
+                "A sacred place at the feet of Maa Pitambara. All devotees are warmly welcome for devotion, seva and spiritual sadhana.",
+              )}
             </p>
 
             {/* social icons */}
@@ -65,7 +70,7 @@ export function Footer() {
           {/* QUICK LINKS */}
           <div>
             <h4 className="mb-5 font-display text-sm uppercase tracking-[0.28em] text-gold">
-              त्वरित लिंक
+              {t("त्वरित लिंक", "Quick Links")}
             </h4>
 
             <ul className="space-y-3 font-hindi text-ivory/75">
@@ -74,7 +79,7 @@ export function Footer() {
                   href="/#home"
                   className="transition-colors hover:text-vermillion"
                 >
-                  मुख्य पृष्ठ
+                  {t("मुख्य पृष्ठ", "Home")}
                 </a>
               </li>
 
@@ -83,7 +88,7 @@ export function Footer() {
                   href="/#events"
                   className="transition-colors hover:text-vermillion"
                 >
-                  कार्यक्रम
+                  {t("कार्यक्रम", "Poojas & Events")}
                 </a>
               </li>
 
@@ -92,7 +97,7 @@ export function Footer() {
                   href="/#about"
                   className="transition-colors hover:text-vermillion"
                 >
-                  देवी परिचय
+                  {t("देवी परिचय", "About the Devi")}
                 </a>
               </li>
 
@@ -101,7 +106,7 @@ export function Footer() {
                   href="/#donation"
                   className="transition-colors hover:text-vermillion"
                 >
-                  दान
+                  {t("दान", "Donate")}
                 </a>
               </li>
             </ul>
@@ -110,7 +115,7 @@ export function Footer() {
           {/* CONTACT */}
           <div>
             <h4 className="mb-5 font-display text-sm uppercase tracking-[0.28em] text-gold">
-              सम्पर्क
+              {t("सम्पर्क", "Contact")}
             </h4>
 
             <ul className="space-y-4 text-sm text-ivory/75">
@@ -121,9 +126,9 @@ export function Footer() {
                 />
 
                 <span>
-                  श्री बगलामुखी मंदिर,
+                  {t("श्री बगलामुखी मंदिर,", "Shri Bagalamukhi Mandir,")}
                   <br />
-                  उज्जैन, मध्य प्रदेश
+                  {t("उज्जैन, मध्य प्रदेश", "Ujjain, Madhya Pradesh")}
                 </span>
               </li>
 
@@ -156,8 +161,8 @@ export function Footer() {
         {/* bottom strip */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-gold/25 pt-8 sm:flex-row">
           <div className="font-hindi text-xs text-ivory/60">
-            © {new Date().getFullYear()} श्री बगलामुखी मंदिर • सर्वाधिकार
-            सुरक्षित
+            © {new Date().getFullYear()}{" "}
+            {t("श्री बगलामुखी मंदिर • सर्वाधिकार सुरक्षित", "Shri Bagalamukhi Mandir • All rights reserved")}
           </div>
 
           <div className="font-hindi text-xs tracking-[0.25em] text-vermillion">

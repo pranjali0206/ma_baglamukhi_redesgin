@@ -11,6 +11,8 @@ import {
 import appCss from "../styles.css?url";
 import { Navbar } from "@/components/temple/Navbar";
 import { Footer } from "@/components/temple/Footer";
+import { LanguageProvider } from "@/lib/i18n";
+import { getSavedLang } from "@/lib/lang";
 import maaTrishulLogo from "@/assets/maa_trishul_logo.webp";
 function NotFoundComponent() {
   return (
@@ -70,6 +72,8 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // The visitor's language, read from its cookie on the server and the client alike.
+  beforeLoad: () => ({ lang: getSavedLang() }),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -85,7 +89,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500;600&family=Tiro+Devanagari+Hindi:ital@0;1&family=Noto+Serif+Devanagari:wght@400;600;700&family=Eczar:wght@500;600;700;800&family=EB+Garamond:wght@400;500;600&display=swap",
       },
     ],
   }),
@@ -96,11 +100,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const { lang } = Route.useRouteContext();
   const whatsappNumberE164 = "+917770068415";
   const whatsappChatUrl = `https://wa.me/${whatsappNumberE164.replace("+", "")}`;
 
   return (
-    <html lang="en">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>
@@ -147,10 +152,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
+  const { queryClient, lang } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+    <LanguageProvider initialLang={lang}>
     <Navbar />
 
     <main className="relative min-h-screen overflow-x-hidden">
@@ -158,6 +164,7 @@ function RootComponent() {
     </main>
   
     <Footer />
+    </LanguageProvider>
     </QueryClientProvider>
   );
 }

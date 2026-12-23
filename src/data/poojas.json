@@ -1,0 +1,107 @@
+[
+  {
+    "id": "manokamna-havan",
+    "titleHi": "मनोकामना हवन",
+    "titleEn": "Manokamna Havan",
+    "glossEn": "Havan for Heartfelt Wishes",
+    "tags": [
+      "HAVAN",
+      "45 MIN"
+    ],
+    "location": "Ujjain, Madhya Pradesh",
+    "image": "manokamna-havan.webp",
+    "alt": "हवन कुंड में प्रज्वलित पवित्र अग्नि",
+    "altEn": "Sacred fire blazing in the havan kund",
+    "icon": "havan",
+    "price": "[PRICE]",
+    "duration": "[DURATION]",
+    "url": "/puja"
+  },
+  {
+    "id": "chola-arpan",
+    "titleHi": "चोला अर्पण",
+    "titleEn": "Chola Arpan",
+    "glossEn": "Offering of the Sacred Robe",
+    "tags": [
+      "OFFERING"
+    ],
+    "location": "Ujjain, Madhya Pradesh",
+    "image": "chola-arpan.webp",
+    "alt": "चोला अर्पण हेतु सजी शृंगार की थाली, कलश एवं दीप",
+    "altEn": "A shringar thali with kalash and diyas, prepared for the chola offering",
+    "icon": "chola",
+    "price": "[PRICE]",
+    "duration": "[DURATION]",
+    "url": "/puja"
+  },
+  {
+    "id": "baglamukhi-mantra-jaap",
+    "titleHi": "बगलामुखी मंत्र जाप",
+    "titleEn": "Baglamukhi Mantra Jaap",
+    "glossEn": "Chanting of the Bagalamukhi Mantra",
+    "tags": [
+      "JAAP",
+      "SANKALP"
+    ],
+    "location": "Ujjain, Madhya Pradesh",
+    "image": "baglamukhi-mantra-jaap.webp",
+    "alt": "पीत वस्त्र में आचार्यगण मंत्र जाप और अनुष्ठान करते हुए",
+    "altEn": "Acharyas in yellow robes chanting mantras and performing the ritual",
+    "icon": "mala",
+    "price": "[PRICE]",
+    "duration": "[DURATION]",
+    "url": "/puja"
+  },
+  {
+    "id": "pitambara-shringar",
+    "titleHi": "पीताम्बरा श्रृंगार",
+    "titleEn": "Pitambara Shringar",
+    "glossEn": "Adornment of Maa Pitambara",
+    "tags": [
+      "SHRINGAR"
+    ],
+    "location": "Ujjain, Madhya Pradesh",
+    "image": "pitambara-shringar.webp",
+    "alt": "गेंदे की मालाओं से सुसज्जित माँ पीताम्बरा बगलामुखी का श्रृंगार",
+    "altEn": "Maa Pitambara Bagalamukhi adorned with marigold garlands",
+    "icon": "diya",
+    "price": "[PRICE]",
+    "duration": "[DURATION]",
+    "url": "/puja"
+  },
+  {
+    "id": "navratri-anushthan",
+    "titleHi": "नवरात्रि अनुष्ठान",
+    "titleEn": "Navratri Anushthan",
+    "glossEn": "Special Navratri Rituals",
+    "tags": [
+      "FESTIVAL",
+      "ANUSHTHAN"
+    ],
+    "location": "Ujjain, Madhya Pradesh",
+    "image": "navratri-anushthan.webp",
+    "alt": "नवरात्रि का विशेष अनुष्ठान",
+    "altEn": "The special Navratri anushthan",
+    "icon": "kalash",
+    "price": "[PRICE]",
+    "duration": "[DURATION]",
+    "url": "/puja"
+  },
+  {
+    "id": "deep-daan",
+    "titleHi": "दीप दान",
+    "titleEn": "Deep Daan",
+    "glossEn": "Offering of Lamps",
+    "tags": [
+      "OFFERING"
+    ],
+    "location": "Ujjain, Madhya Pradesh",
+    "image": "deep-daan.webp",
+    "alt": "पंक्तियों में जलते मिट्टी के दीपक",
+    "altEn": "Rows of glowing earthen lamps",
+    "icon": "diya",
+    "price": "[PRICE]",
+    "duration": "[DURATION]",
+    "url": "/puja"
+  }
+]

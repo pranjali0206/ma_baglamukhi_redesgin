@@ -3,46 +3,37 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 import maaTrishulLogo from "@/assets/maa_trishul_logo.webp";
+import { useLang } from "@/lib/i18n";
+import { LanguageToggle } from "./LanguageToggle";
 
-const links = [
-  {
-    href: "/#home",
-    section: "#home",
-    label: "Home",
-    hi: "मुख्य",
-  },
-
-  {
-    href: "/#mandir",
-    section: "#mandir",
-    label: "Mandir",
-    hi: "मंदिर",
-  },
-
-  {
-    href: "/#events",
-    section: "#events",
-    label: "Havan",
-    hi: "पूजा",
-  },
-
-  {
-    href: "/#about",
-    section: "#about",
-    label: "Devi",
-    hi: "देवी",
-  },
-
-  {
-    href: "/#donation",
-    section: "#donation",
-    label: "Donation",
-    hi: "दान",
-  },
+// In page order, so the menu reads like the homepage.
+// label: English. hi: the full Hindi name, for the mobile menu. hiShort: a
+// short Hindi name that fits the desktop bar.
+const links: {
+  href: string;
+  section: string;
+  label: string;
+  hi: string;
+  hiShort: string;
+  mobileOnly?: boolean;
+}[] = [
+  { href: "/#home", section: "#home", label: "Home", hi: "मुख्य", hiShort: "मुख्य" },
+  { href: "/#events", section: "#events", label: "Pooja", hi: "पूजा", hiShort: "पूजा" },
+  { href: "/#about", section: "#about", label: "Devi", hi: "देवी", hiShort: "देवी" },
+  { href: "/#vishkanya", section: "#vishkanya", label: "Vishkanya", hi: "विषकन्या दोष निवारण", hiShort: "विषकन्या" },
+  { href: "/#guruji", section: "#guruji", label: "Guruji", hi: "संत परिचय", hiShort: "गुरुजी" },
+  { href: "/#mandir", section: "#mandir", label: "Mandir", hi: "मंदिर", hiShort: "मंदिर" },
+  { href: "/#vyavastha", section: "#vyavastha", label: "Facilities", hi: "श्रद्धालुओं के लिए व्यवस्था", hiShort: "व्यवस्था" },
+  // Its own page, not a homepage section; "#gallery" marks it active there.
+  { href: "/chitra-sangrah", section: "#gallery", label: "Gallery", hi: "चित्र संग्रह", hiShort: "चित्र संग्रह" },
+  // On desktop the "दान करें" button already leads here, so this link is
+  // shown only in the mobile menu.
+  { href: "/#donation", section: "#donation", label: "Donation", hi: "दान", hiShort: "दान", mobileOnly: true },
 ];
 
 
 export function Navbar() {
+  const { lang, t } = useLang();
   const [scrolled, setScrolled] = useState(false);
 
   const [open, setOpen] = useState(false);
@@ -105,7 +96,7 @@ export function Navbar() {
 
         ${
           scrolled
-            ? "backdrop-blur-xl bg-night/70 border-b border-gold/15"
+            ? "backdrop-blur-xl bg-[#7a090d]/90 border-b border-gold/25 shadow-[0_10px_30px_-18px_rgba(40,2,4,0.9)]"
             : "bg-transparent"
         }
       `}
@@ -188,8 +179,8 @@ export function Navbar() {
               >
                 <img
                   src={maaTrishulLogo}
-                  alt="माँ बगलामुखी लोगो"
-                  className="
+                  alt={t("माँ बगलामुखी लोगो", "Maa Bagalamukhi logo")}
+                  className={`
                     h-full
                     w-full
 
@@ -199,8 +190,15 @@ export function Navbar() {
 
                     sm:scale-[1.08]
 
-                    drop-shadow-[0_0_10px_rgba(255,210,120,0.35)]
-                  "
+                    transition-[filter]
+                    duration-500
+
+                    ${
+                      scrolled
+                        ? "[filter:drop-shadow(0_0_1.5px_rgba(255,240,205,0.95))_drop-shadow(0_0_10px_rgba(255,210,120,0.65))]"
+                        : "drop-shadow-[0_0_10px_rgba(255,210,120,0.35)]"
+                    }
+                  `}
                 />
 
   {/* GLOW RING */}
@@ -275,13 +273,13 @@ export function Navbar() {
         <nav
           className="
             hidden
-            md:flex
+            xl:flex
 
             items-center
-            gap-1
+            gap-0.5
           "
         >
-          {links.map((l) => {
+          {links.filter((l) => !l.mobileOnly).map((l) => {
             const isActive = active === l.section;
 
             return (
@@ -291,16 +289,16 @@ export function Navbar() {
                 className={`
                   relative
 
-                  px-5
+                  px-3
                   py-2
 
-                  text-sm
+                  whitespace-nowrap
 
-                  font-display
-
-                  tracking-[0.15em]
-
-                  uppercase
+                  ${
+                    lang === "en"
+                      ? "font-display text-[13px] uppercase tracking-[0.12em]"
+                      : "font-hindi text-[15px]"
+                  }
 
                   transition-colors
 
@@ -311,7 +309,7 @@ export function Navbar() {
                   }
                 `}
               >
-                <span>{l.label}</span>
+                <span>{lang === "en" ? l.label : l.hiShort}</span>
 
                 {isActive && (
                   <motion.span
@@ -345,11 +343,14 @@ export function Navbar() {
           <a
             href="/#donation"
             className="
-              ml-4
+              ml-3
 
               rounded-full
 
               bg-vermillion
+
+              border
+              border-gold/70
 
               px-6
               py-2.5
@@ -369,18 +370,22 @@ export function Navbar() {
               hover:scale-[1.04]
             "
           >
-            दान करें
+            {t("दान करें", "Donate")}
           </a>
+
+          <LanguageToggle className="ml-3" />
         </nav>
 
         {/* -------------------------------------------------------------------------- */}
         {/*                              MOBILE BUTTON                                  */}
         {/* -------------------------------------------------------------------------- */}
 
+        {/* language switch, always visible on small screens */}
+        <div className="flex items-center gap-2 xl:hidden">
+        <LanguageToggle />
+
         <button
           className="
-            md:hidden
-
             grid
             place-items-center
 
@@ -397,7 +402,8 @@ export function Navbar() {
             text-ivory
           "
           onClick={() => setOpen(!open)}
-          aria-label="Menu"
+          aria-label={t("मेनू", "Menu")}
+          aria-expanded={open}
         >
           {open ? (
             <X size={20} />
@@ -405,6 +411,7 @@ export function Navbar() {
             <Menu size={20} />
           )}
         </button>
+        </div>
       </div>
 
       {/* -------------------------------------------------------------------------- */}
@@ -427,14 +434,14 @@ export function Navbar() {
               opacity: 0,
             }}
             className="
-              md:hidden
+              xl:hidden
 
               overflow-hidden
 
               border-t
               border-gold/20
 
-              bg-night/95
+              bg-[#6a070b]/[0.97]
 
               backdrop-blur-xl
             "
@@ -468,31 +475,13 @@ export function Navbar() {
                   "
                 >
                   <span
-                    className="
-                      font-display
-
-                      text-sm
-
-                      uppercase
-
-                      tracking-[0.2em]
-
-                      text-ivory
-                    "
+                    className={
+                      lang === "en"
+                        ? "font-display text-sm uppercase tracking-[0.2em] text-ivory"
+                        : "font-hindi text-base text-ivory"
+                    }
                   >
-                    {l.label}
-                  </span>
-
-                  <span
-                    className="
-                      font-hindi
-
-                      text-sm
-
-                      text-gold
-                    "
-                  >
-                    {l.hi}
+                    {lang === "en" ? l.label : l.hi}
                   </span>
                 </a>
               ))}

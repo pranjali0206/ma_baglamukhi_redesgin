@@ -3,8 +3,14 @@ import { motion } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { ArrowLeft, Copy, Check, Smartphone, Heart, Flame, Flower2, Sparkles } from "lucide-react";
+import { useLang, type Bi } from "@/lib/i18n";
 
 export const Route = createFileRoute("/donate")({
+  // ?amount=501 (from the homepage's amount tiles) preselects that offering
+  validateSearch: (search: Record<string, unknown>): { amount?: number } => {
+    const amount = Number(search.amount);
+    return Number.isFinite(amount) && amount > 0 ? { amount: Math.round(amount) } : {};
+  },
   component: DonatePage,
   head: () => ({
     meta: [
@@ -22,11 +28,31 @@ export const Route = createFileRoute("/donate")({
 const UPI_ID = "9016807833@ybl";
 const PAYEE_NAME = "Vijayanand Puri Ji Maharaj - Maa Pitambara Bagalamukhi Mandir ";
 
-const sevaOptions = [
-  { amount: 51, label: "दीप सेवा", desc: "एक दीप माँ के चरणों में अर्पण", icon: Flame },
-  { amount: 251, label: "पुष्प सेवा", desc: "गेंदा व कमल पुष्प माला", icon: Flower2 },
-  { amount: 1100, label: "भोग सेवा", desc: "माँ को भोग व प्रसाद वितरण", icon: Heart },
-  { amount: 5100, label: "महायज्ञ सेवा", desc: "हवन व विशेष पूजा में सहभागिता", icon: Sparkles },
+const sevaOptions: { amount: number; label: Bi; desc: Bi; icon: typeof Flame }[] = [
+  {
+    amount: 51,
+    label: { hi: "दीप सेवा", en: "Lamp Seva" },
+    desc: { hi: "एक दीप माँ के चरणों में अर्पण", en: "A lamp offered at the Mother's feet" },
+    icon: Flame,
+  },
+  {
+    amount: 251,
+    label: { hi: "पुष्प सेवा", en: "Flower Seva" },
+    desc: { hi: "गेंदा व कमल पुष्प माला", en: "Garlands of marigold and lotus flowers" },
+    icon: Flower2,
+  },
+  {
+    amount: 1100,
+    label: { hi: "भोग सेवा", en: "Bhog Seva" },
+    desc: { hi: "माँ को भोग व प्रसाद वितरण", en: "Bhog for the Mother and prasad for devotees" },
+    icon: Heart,
+  },
+  {
+    amount: 5100,
+    label: { hi: "महायज्ञ सेवा", en: "Mahayagya Seva" },
+    desc: { hi: "हवन व विशेष पूजा में सहभागिता", en: "A share in the havan and special puja" },
+    icon: Sparkles,
+  },
 ];
 
 function buildUpiUrl(amount?: number) {
@@ -41,8 +67,13 @@ function buildUpiUrl(amount?: number) {
 }
 
 function DonatePage() {
-  const [selected, setSelected] = useState<number | null>(251);
-  const [custom, setCustom] = useState("");
+  const { t, pick } = useLang();
+  const { amount: requested } = Route.useSearch();
+  const isSeva = sevaOptions.some((o) => o.amount === requested);
+  const [selected, setSelected] = useState<number | null>(
+    requested ? (isSeva ? requested : null) : 251,
+  );
+  const [custom, setCustom] = useState(requested && !isSeva ? String(requested) : "");
   const [copied, setCopied] = useState(false);
 
   const amount = custom ? Number(custom) : selected ?? 0;
@@ -92,7 +123,7 @@ function DonatePage() {
           className="gold-shimmer text-glow mt-4 text-4xl leading-[1.45] sm:text-5xl md:text-6xl"
           style={{ fontFamily: '"Tiro Devanagari Sanskrit", serif' }}
         >
-          माँ के चरणों में अपनी सेवा अर्पित करें
+          {t("माँ के चरणों में अपनी सेवा अर्पित करें", "Offer Your Seva at the Mother's Feet")}
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 12 }}
@@ -101,8 +132,17 @@ function DonatePage() {
           className="mx-auto mt-5 max-w-2xl text-base text-ivory/75 sm:text-lg"
           style={{ fontFamily: '"Cormorant Garamond", serif' }}
         >
+          {t(
+            <>
           आपका हर योगदान मंदिर की सेवा, दैनिक पूजा, अन्न-दान और निर्माण कार्य में लगाया जाता है।
           एक दीप, एक पुष्प, एक भोग — सब माँ को प्रिय है।
+            </>,
+            <>
+              Every offering you make goes to the service of the temple, the daily puja, annadaan
+              (free meals for devotees) and construction work. A lamp, a flower, an offering of
+              bhog — every one of them is dear to the Mother.
+            </>,
+          )}
         </motion.p>
       </section>
 
@@ -120,13 +160,16 @@ function DonatePage() {
             className="text-2xl text-gold"
             style={{ fontFamily: '"Tiro Devanagari Sanskrit", serif' }}
           >
-            सेवा चुनें
+            {t("सेवा चुनें", "Choose a Seva")}
           </h2>
           <p
             className="mt-1 text-sm text-ivory/60"
             style={{ fontFamily: '"Cormorant Garamond", serif' }}
           >
-            Choose a seva or enter your own offering
+            {t(
+              "Choose a seva or enter your own offering",
+              "Pick an offering below, or enter an amount of your own",
+            )}
           </p>
 
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-2">
@@ -160,13 +203,13 @@ function DonatePage() {
                     className={`mt-3 text-base ${active ? "text-ivory" : "text-ivory/85"}`}
                     style={{ fontFamily: '"Tiro Devanagari Sanskrit", serif' }}
                   >
-                    {label}
+                    {pick(label)}
                   </p>
                   <p
                     className="mt-1 text-xs text-ivory/55"
                     style={{ fontFamily: '"Cormorant Garamond", serif' }}
                   >
-                    {desc}
+                    {pick(desc)}
                   </p>
                 </button>
               );
@@ -179,7 +222,7 @@ function DonatePage() {
               className="text-xs uppercase tracking-[0.3em] text-gold/80"
               style={{ fontFamily: '"Cinzel", serif' }}
             >
-              अपनी राशि / Custom Amount
+              {t("अपनी राशि / Custom Amount", "Custom Amount")}
             </label>
             <div className="mt-2 flex items-center rounded-xl border border-gold/20 bg-background/50 px-4 py-3 focus-within:border-gold/60">
               <span className="mr-2 text-gold">₹</span>
@@ -212,7 +255,7 @@ function DonatePage() {
               }}
             >
               <Smartphone className="h-5 w-5" />
-              PHONEPE / UPI से दान करें
+              {t("PHONEPE / UPI से दान करें", "DONATE VIA PHONEPE / UPI")}
             </a>
             <button
               onClick={copyUpi}
@@ -250,7 +293,7 @@ function DonatePage() {
             className="mt-2 text-2xl text-ivory"
             style={{ fontFamily: '"Tiro Devanagari Sanskrit", serif' }}
           >
-            QR कोड स्कैन करें
+            {t("QR कोड स्कैन करें", "Scan the QR Code")}
           </h3>
 
           {/* QR frame */}
@@ -320,20 +363,20 @@ function DonatePage() {
             className="text-xs uppercase tracking-[0.4em] text-gold/80"
             style={{ fontFamily: '"Cinzel", serif' }}
           >
-            आपके दान का प्रभाव · Where Your Daan Goes
+            {t("आपके दान का प्रभाव · Where Your Daan Goes", "Where Your Daan Goes")}
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {[
-              { hi: "नित्य पूजा व आरती", en: "Daily puja, aarti & deepak" },
-              { hi: "अन्नदान व प्रसाद", en: "Annadaan & prasad to devotees" },
-              { hi: "मंदिर निर्माण व सेवा", en: "Temple construction & upkeep" },
+              { title: { hi: "नित्य पूजा व आरती", en: "Daily Worship" }, en: "Daily puja, aarti & deepak" },
+              { title: { hi: "अन्नदान व प्रसाद", en: "Food & Prasad" }, en: "Annadaan & prasad to devotees" },
+              { title: { hi: "मंदिर निर्माण व सेवा", en: "Temple & Its Upkeep" }, en: "Temple construction & upkeep" },
             ].map((b) => (
-              <div key={b.hi} className="px-2">
+              <div key={b.title.hi} className="px-2">
                 <p
                   className="text-xl text-ivory"
                   style={{ fontFamily: '"Tiro Devanagari Sanskrit", serif' }}
                 >
-                  {b.hi}
+                  {pick(b.title)}
                 </p>
                 <p
                   className="mt-1 text-sm text-ivory/55"

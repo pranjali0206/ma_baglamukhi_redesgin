@@ -1,85 +1,98 @@
-import { ArrowRight, MapPin, Phone } from "lucide-react";
+import maaHero from "@/assets/maa-hero.webp";
+import { useLang, type Bi } from "@/lib/i18n";
 
-import mandirPoster from "@/assets/bagalamukhi-poster.webp";
-import maaTrishulLogo from "@/assets/maa_trishul_logo.webp";
+// Split at the compound/pause boundaries so each line fits beside the Devi.
+// In English the same Sanskrit verse is shown in Roman letters, so it can be
+// read aloud by those who do not read Devanagari.
+const mantra = {
+  hi: ["शरणागतदीनार्त", "परित्राणपरायणे।", "सर्वस्यार्तिहरे देवि", "नारायणि नमोऽस्तु ते॥"],
+  en: [
+    "Sharanagata Deenarta",
+    "Paritrana Parayane ।",
+    "Sarvasyarti Hare Devi",
+    "Narayani Namostute ॥",
+  ],
+};
 
-const highlights = [
-  { value: "3 KM", label: "महाकालेश्वर से दूरी" },
-  {
-    value: "नित्य  हवन",
-    label: "वैदिक पूजा,सेवा, अनुष्ठान एवं माँ बगलामुखी साधना"
-  },
-];
+// The meaning of the verse.
+const anuvaad: Bi = {
+  hi: "जो शरण में आए दीन-दुखियों की रक्षा में सदा तत्पर रहती हैं और सबकी पीड़ा हर लेती हैं, उन देवी नारायणी को नमस्कार है।",
+  en: "Salutations to Devi Narayani, ever ready to protect the humble and the afflicted who seek her refuge, and who takes away the suffering of all.",
+};
+
+// --------------------------------------------------------------------------
+// Desktop (lg+): full-bleed 16:9 image, Devi on the right, mantra on the
+// left over a soft red wash.
+// Mobile/tablet: Devi on top; the photo fades into a deep crimson backdrop,
+// lit from above like a soft spotlight, and the mantra rises over it.
 // --------------------------------------------------------------------------
 export function Hero() {
+  const { lang, t, pick } = useLang();
+
   return (
-    <section id="home" className="relative isolate overflow-hidden bg-night text-ivory">
-      <div className="absolute inset-0">
+    <section
+      id="home"
+      className="relative isolate overflow-hidden bg-[#4a0306] lg:bg-[#3f100b] text-white lg:aspect-[16/9] lg:max-h-svh lg:w-full"
+    >
+      {/* mobile/tablet: crimson backdrop, brightest just behind the mantra */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_78%_34%_at_56%_47%,#bc1e27_0%,#a9070f_38%,rgba(150,5,12,0)_78%),linear-gradient(180deg,rgba(40,2,4,0)_50%,rgba(40,2,4,0.5)_100%),linear-gradient(90deg,#6c070b_0%,#8d050a_30%,#8a050a_55%,#5c0306_82%,#470304_100%)] lg:hidden"
+      />
+
+      <h1 className="sr-only">
+        {t("माँ पीताम्बरा बगलामुखी मंदिर, उज्जैन", "Maa Pitambara Bagalamukhi Temple, Ujjain")}
+      </h1>
+
+      {/* ------------------------------ IMAGE ------------------------------ */}
+      <div className="relative aspect-[3/4] w-full sm:aspect-[5/4] lg:absolute lg:inset-0 lg:aspect-auto">
         <img
-          src={mandirPoster}
-          alt="माँ पीताम्बरा बगलामुखी मंदिर"
-          className="h-full w-full object-cover object-center"
-          width={1280}
-          height={720}
+          src={maaHero}
+          alt={t("माँ पीताम्बरा बगलामुखी", "Maa Pitambara Bagalamukhi")}
+          className="h-full w-full object-cover object-[86%_50%] [mask-image:linear-gradient(0deg,transparent_0%,rgba(0,0,0,0.12)_20%,rgba(0,0,0,0.55)_36%,#000_54%)] sm:object-right lg:[mask-image:none]"
+          width={1672}
+          height={941}
           loading="eager"
           decoding="async"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(14,7,4,0.94)_0%,rgba(22,8,5,0.82)_48%,rgba(14,7,4,0.52)_100%)]" />
+
+        {/* desktop: soft red wash on the text side */}
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(84,16,11,0.86)_0%,rgba(104,24,16,0.68)_30%,rgba(116,32,20,0.3)_44%,rgba(116,32,20,0)_56%)] lg:block" />
+
+        {/* top shade so the transparent navbar stays readable */}
+        <div className="absolute inset-x-0 top-0 h-32 bg-[linear-gradient(180deg,rgba(20,8,5,0.55)_0%,rgba(20,8,5,0)_100%)]" />
       </div>
 
-      <div className="relative z-10 mx-auto flex min-h-[92svh] max-w-7xl items-center px-5 pb-16 pt-28 sm:px-6 lg:px-10 lg:pt-32">
-        <div className="max-w-3xl">
-          
+      {/* ------------------------------ MANTRA ----------------------------- */}
+      <div className="relative z-10 -mt-[46vw] px-5 pb-16 sm:-mt-[18vw] sm:px-10 lg:absolute lg:inset-y-0 lg:left-0 lg:mt-0 lg:flex lg:w-[50%] lg:flex-col lg:justify-center lg:px-0 lg:pb-0 lg:pl-[6vw] lg:pt-[4vw]">
+        <p
+          lang={lang === "en" ? "sa-Latn" : "sa"}
+          className={`animate-hero-rise font-royal font-extrabold text-white [text-shadow:0_2px_18px_rgba(40,8,4,0.55),0_0_42px_rgba(255,214,140,0.25)] ${
+            lang === "en"
+              ? "text-[clamp(1.6rem,7.4vw,2.7rem)] leading-[1.32] lg:text-[3.15vw]"
+              : "text-[clamp(1.9rem,9.6vw,3.25rem)] leading-[1.28] lg:text-[4.2vw]"
+          }`}
+          style={{ animationDelay: "0.2s" }}
+        >
+          {mantra[lang].map((line) => (
+            <span key={line} className="block whitespace-nowrap">
+              {line}
+            </span>
+          ))}
+        </p>
 
-          <h1 className="mt-6 font-hindi text-[3.2rem] leading-[1.3] tracking-normal text-ivory sm:text-7xl lg:text-8xl">
-            माँ पीताम्बरा
-            <span className="block text-gradient-gold">बगलामुखी मंदिर</span>
-          </h1>
+        <div
+          className="animate-hero-rise gold-divider mt-6 w-32 lg:mt-[2vw] lg:w-[11vw]"
+          style={{ animationDelay: "0.5s" }}
+        />
 
-          <p className="mt-6 max-w-2xl font-hindi text-lg leading-loose text-ivory/84 md:text-xl">
-            उज्जैन में महाकालेश्वर ज्योतिर्लिंग से केवल 3 किलोमीटर दूर, माँ
-            बगलामुखी की वैदिक पूजा, हवन, अनुष्ठान और आध्यात्मिक मार्गदर्शन का
-            पवित्र धाम।
-          </p>
-
-          <p className="mt-4 max-w-2xl font-hindi text-base leading-loose text-gold/90">
-  शत्रु बाधा, न्यायिक कार्य, व्यवसायिक रुकावट, भय एवं नकारात्मक ऊर्जा से मुक्ति हेतु विशेष बगलामुखी साधनाएँ।
-</p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#events"
-              className="inline-flex items-center justify-center gap-3 rounded-lg bg-gradient-gold px-6 py-4 font-hindi text-base font-semibold text-night shadow-gold"
-            >
-              पूजा विकल्प देखें
-              <ArrowRight className="h-4 w-4" />
-            </a>
-            <a
-              href="tel:+919669401930"
-              className="inline-flex items-center justify-center gap-3 rounded-lg border border-gold/40 bg-night/60 px-6 py-4 font-hindi text-base text-ivory"
-            >
-              <Phone className="h-4 w-4 text-gold" />
-              अभी संपर्क करें
-            </a>
-          </div>
-
-          <div className="mt-9 grid max-w-2xl grid-cols-2 border border-gold/20 bg-night/55">
-            {highlights.map((item) => (
-              <div key={item.label} className="border-r border-gold/15 px-5 py-5 last:border-r-0 transition-all duration-300 hover:bg-gold/5">                
-              <div className="font-display text-2xl tracking-wide text-gold sm:text-3xl">{item.value}</div>
-                <div className="mt-1 font-hindi text-xs leading-relaxed text-ivory/65 sm:text-sm">
-                  {item.label}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex items-center gap-2 font-hindi text-sm text-ivory/70">
-            <MapPin className="h-4 w-4 text-gold" />
-            मुरलीपुरा, बड़नगर मेन रोड, उज्जैन, मध्य प्रदेश
-          </div>
-        </div>
+        <p
+          className="animate-hero-rise mt-5 max-w-xl font-royal text-lg font-medium leading-relaxed text-white/90 [text-shadow:0_1px_10px_rgba(40,8,4,0.5)] sm:text-xl lg:mt-[1.8vw] lg:max-w-[36vw] lg:text-[clamp(1.05rem,1.55vw,1.9rem)]"
+          style={{ animationDelay: "0.7s" }}
+        >
+          {pick(anuvaad)}
+        </p>
       </div>
     </section>
   );
